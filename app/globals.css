@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-black text-white font-body;
+}
+
+main {
+  min-height: 100vh;
+}
+
+.scenic-layer {
+  transition: opacity 2.5s ease, transform 6s ease;
+}
+
+.scenic-layer.enter {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.scenic-layer.exit {
+  opacity: 0;
+  transform: scale(1.05) translateY(3%);
+}
+
+.gradient-overlay {
+  background: radial-gradient(circle at top, rgba(226, 182, 108, 0.35), transparent 60%),
+    radial-gradient(circle at bottom, rgba(0, 0, 0, 0.65), transparent 65%);
+}
+
+.cinematic-blur {
+  backdrop-filter: blur(6px);
+}
+
+.subtitle-glow {
+  text-shadow: 0 0 15px rgba(226, 182, 108, 0.8);
+}
+
+.timeline-bar {
+  height: 6px;
+  background: linear-gradient(90deg, rgba(226, 182, 108, 0.4), rgba(226, 182, 108, 1));
+  transition: width 1s linear;
+}
+
+.voice-indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(226, 182, 108, 0.4);
+  animation: pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.4; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+.scrolling-stars {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.1),
+      rgba(255, 255, 255, 0.1) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(226, 182, 108, 0.1),
+      rgba(226, 182, 108, 0.1) 2px,
+      transparent 2px,
+      transparent 4px
+    );
+  opacity: 0.12;
+  animation: drift 60s linear infinite;
+}
+
+@keyframes drift {
+  0% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-50px, 30px, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+.narration-text {
+  max-width: 72ch;
+}
+
+.scene-title {
+  letter-spacing: 0.12em;
+}
+
+.scene-accent {
+  background: linear-gradient(90deg, rgba(226, 182, 108, 0.7) 0%, rgba(226, 182, 108, 0.1) 70%);
+  height: 2px;
+}
+
+.scene-backdrop {
+  filter: saturate(110%) contrast(105%);
+}
